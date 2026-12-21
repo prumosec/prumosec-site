@@ -1,0 +1,18 @@
+{
+  // Site estático da PrumoSec servido por Cloudflare Workers (Static Assets).
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "prumosec-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // Sem subdomínio público *.workers.dev: o site responde só no domínio próprio.
+  "workers_dev": false,
+  // Previews por branch/PR para revisar antes de ir ao ar.
+  "preview_urls": true,
+  "routes": [
+    { "pattern": "prumosec.com.br", "custom_domain": true }
+  ]
+}
