@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PrumoSec para escritórios de advocacia</title>
-<meta name="description" content="Consultoria em segurança da informação para escritórios de advocacia no Rio de Janeiro.">
-<link rel="preload" href="/fonts/literata-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>PrumoSec | Segurança da informação contínua</title>
+<meta name="description" content="Consultoria em segurança da informação por contrato mensal de horas, junto com a sua TI. Diagnóstico, plano guiado pelo risco e evolução contínua da maturidade.">
+<link rel="preload" href="fonts/literata-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
-<body>
+<body data-quiz="geral">
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="PrumoSec, início">
@@ -17,58 +17,51 @@
       PrumoSec
     </a>
     <nav class="nav scroll" aria-label="Seções">
-      <a href="#risco">O risco</a>
+      <a href="#modelo">O modelo</a>
+      <a href="#como">Como funciona</a>
+      <a href="#frentes">Frentes</a>
       <a href="#diagnostico">Autodiagnóstico</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#como">Como trabalho</a>
       <a href="#quem">Quem sou</a>
       <a href="#contato">Contato</a>
     </nav>
   </div>
 </header>
+
 <section class="hero" id="inicio">
   <div class="wrap">
-    <figure class="fig" aria-label="Pasta de autos marcada como sigilosa, com seis pontos de vazamento comuns em escritórios">
-      <svg viewBox="0 0 760 470" role="img">
-        <!-- pasta -->
-        <g transform="translate(250 95)">
-          <path d="M0 22h90l18-22h152v22h0v0" fill="none" stroke="var(--blue)" stroke-width="3"/>
-          <rect x="18" y="-6" width="230" height="250" fill="var(--bg)" stroke="var(--line)" stroke-width="2" transform="rotate(-3 130 120)"/>
-          <rect x="10" y="4" width="240" height="250" fill="var(--bg)" stroke="var(--line)" stroke-width="2" transform="rotate(2 130 130)"/>
-          <rect x="0" y="22" width="260" height="270" fill="var(--tint)" stroke="var(--blue)" stroke-width="3"/>
-          <text class="ref" x="22" y="62">Autos nº 0812437-19.2026.8.19.0001</text>
-          <line x1="22" y1="80" x2="238" y2="80" stroke="var(--line)" stroke-width="2"/>
-          <line x1="22" y1="100" x2="200" y2="100" stroke="var(--line)" stroke-width="2"/>
-          <line x1="22" y1="120" x2="222" y2="120" stroke="var(--line)" stroke-width="2"/>
-          <g transform="rotate(-11 130 190)">
-            <rect x="40" y="160" width="180" height="58" fill="none" stroke="var(--red)" stroke-width="4"/>
-            <rect x="46" y="166" width="168" height="46" fill="none" stroke="var(--red)" stroke-width="1.5"/>
-            <text x="130" y="198" text-anchor="middle" class="stamp">SIGILOSO</text>
-          </g>
+    <figure class="fig" aria-label="Escada de maturidade em segurança da informação, do nível 1 reativo ao nível 5 otimizado, com a empresa subindo do nível 2 para o 4">
+      <svg viewBox="0 0 720 440" role="img">
+        <g class="stairs">
+          <rect x="40" y="330" width="128" height="70"/>
+          <rect x="168" y="272" width="128" height="128"/>
+          <rect x="296" y="214" width="128" height="186"/>
+          <rect x="424" y="156" width="128" height="244" class="goal"/>
+          <rect x="552" y="98" width="128" height="302"/>
         </g>
-        <!-- chamadas esquerda -->
-        <g>
-          <text class="lbl" x="0" y="88">E-mail do sócio</text><text class="sub" x="0" y="108">sem segundo fator</text>
-          <path class="lead" d="M140 94 L210 94 L262 140" fill="none"/><circle class="dot" cx="262" cy="140" r="5"/>
-          <text class="lbl" x="0" y="238">Notebook do associado</text><text class="sub" x="0" y="258">disco sem criptografia</text>
-          <path class="lead" d="M188 244 L250 244" fill="none"/><circle class="dot" cx="250" cy="244" r="5"/>
-          <text class="lbl" x="0" y="388">Login de ex-estagiário</text><text class="sub" x="0" y="408">ainda ativo</text>
-          <path class="lead" d="M190 394 L262 350" fill="none"/><circle class="dot" cx="262" cy="350" r="5"/>
+        <g class="lvl">
+          <text x="56" y="362" class="n">1</text><text x="56" y="386" class="nm">Reativo</text>
+          <text x="184" y="304" class="n">2</text><text x="184" y="328" class="nm">Básico</text>
+          <text x="312" y="246" class="n">3</text><text x="312" y="270" class="nm">Definido</text>
+          <text x="440" y="188" class="n">4</text><text x="440" y="212" class="nm">Gerenciado</text>
+          <text x="568" y="130" class="n">5</text><text x="568" y="154" class="nm">Otimizado</text>
         </g>
-        <!-- chamadas direita -->
-        <g text-anchor="end">
-          <text class="lbl" x="760" y="88">Peça colada em IA</text><text class="sub" x="760" y="108">fora de qualquer contrato</text>
-          <path class="lead" d="M610 94 L560 94 L498 140" fill="none"/><circle class="dot" cx="498" cy="140" r="5"/>
-          <text class="lbl" x="760" y="238">Backup na mesma rede</text><text class="sub" x="760" y="258">criptografado junto</text>
-          <path class="lead" d="M578 244 L512 244" fill="none"/><circle class="dot" cx="512" cy="244" r="5"/>
-          <text class="lbl" x="760" y="388">Cliente recebe golpe</text><text class="sub" x="760" y="408">com dados reais do processo</text>
-          <path class="lead" d="M590 394 L498 350" fill="none"/><circle class="dot" cx="498" cy="350" r="5"/>
+        <g class="mark">
+          <circle cx="232" cy="256" r="9" class="today"/>
+          <text x="232" y="236" text-anchor="middle" class="tag">Hoje</text>
+          <path d="M246 250 C 320 170, 400 150, 470 142" class="arc"/>
+          <path d="M462 134 L476 141 L464 151" class="arc"/>
+          <line x1="488" y1="20" x2="488" y2="116" class="plumb"/>
+          <path d="M478 116 h20 l-10 22 z" class="bob"/>
+          <text x="504" y="58" class="tag">Meta definida</text>
+          <text x="504" y="78" class="sub">com você</text>
         </g>
+        <line x1="40" y1="400" x2="680" y2="400" class="base"/>
+        <text x="40" y="428" class="sub">Escala de referência. O diagnóstico mostra onde sua empresa está em cada frente.</text>
       </svg>
     </figure>
     <div class="txt">
-      <h1>Sigilo profissional hoje depende de segurança da informação.</h1>
-      <p class="lede">Escritórios de advocacia guardam o que os clientes têm de mais sensível: estratégias, contratos, dados financeiros e societários. A PrumoSec ajuda bancas a proteger esse acervo com controles práticos, no tamanho certo para a operação.</p>
+      <h1>Segurança da informação que amadurece junto com o seu negócio.</h1>
+      <p class="lede">A PrumoSec atua como o responsável por segurança da informação da sua empresa, com horas mensais e lado a lado com a sua TI. Entendo o momento do negócio, fecho os gaps que mais importam e elevo a maturidade de forma contínua.</p>
       <div class="ctas">
         <a class="btn" href="#diagnostico">Fazer o autodiagnóstico</a>
         <a class="btn ghost" href="#contato">Conversar</a>
@@ -76,96 +69,91 @@
     </div>
   </div>
 </section>
-<section class="risk" id="risco">
+
+<section class="who-for">
   <div class="wrap">
-    <h2>Por que escritórios viraram alvo preferencial</h2>
-    <p class="intro">Concentração de informação confidencial, muitos acessos externos e equipes que trocam com frequência. Na prática, os incidentes que mais aparecem são estes.</p>
-    <div class="rows">
-      <div class="row"><h3>Golpe do falso advogado</h3><p>Criminosos usam dados reais do processo para cobrar o cliente em nome do escritório. O dano é financeiro para o cliente e <strong>reputacional para a banca</strong>.</p></div>
-      <div class="row"><h3>Extorsão com dados de clientes</h3><p>Grupos de ransomware e extorsão miram escritórios porque o material vazado tem alto valor. Em 2026 o FBI alertou para um grupo que se passa por suporte de TI justamente para atacar bancas.</p></div>
-      <div class="row"><h3>Prazo curto para comunicar</h3><p>Pela Resolução CD/ANPD nº 15/2024, incidente com dados pessoais que gere risco relevante deve ser comunicado à ANPD e aos titulares em <strong>até 3 dias úteis</strong>. Sem plano pronto, não dá tempo.</p></div>
-      <div class="row"><h3>Clientes corporativos cobrando</h3><p>Empresas e gestoras enviam questionários de segurança a seus fornecedores, inclusive escritórios. Responder bem vira critério de contratação.</p></div>
-      <div class="row"><h3>IA generativa sem regra</h3><p>Peças, contratos e pareceres colados em ferramentas de IA gratuitas saem do controle do escritório. O ganho de produtividade é real; o risco também.</p></div>
-      <div class="row"><h3>Fraude por e-mail em pagamentos</h3><p>Troca de dados bancários em e-mail comprometido desvia honorários, acordos e alvarás. Um procedimento simples de confirmação evita a maior parte dos casos.</p></div>
+    <div>
+      <h2>Para empresas de qualquer setor</h2>
+      <p class="intro">Quem guarda dados pessoais, financeiros ou sigilosos, ou responde a algum regulador, costuma sentir a urgência primeiro. Mas o método é o mesmo para qualquer empresa que dependa de tecnologia para funcionar.</p>
     </div>
-    <p class="src">Fontes: <a href="https://www.in.gov.br/en/web/dou/-/resolucao-cd/anpd-n-15-de-24-de-abril-de-2024-556243024">Resolução CD/ANPD nº 15/2024</a>; <a href="https://www.tecmundo.com.br/seguranca/413456-grupo-criminoso-se-passa-por-suporte-de-ti-para-roubar-dados-de-escritorios-de-advocacia.htm">alerta do FBI sobre o Silent Ransom Group (TecMundo)</a>.</p>
+    <ul class="chips" aria-label="Exemplos de quem costuma procurar a PrumoSec">
+      <li>Escritórios de advocacia</li>
+      <li>Gestoras e family offices</li>
+      <li>Clínicas e saúde</li>
+      <li>Varejo e e-commerce</li>
+      <li>Indústria</li>
+      <li>Serviços profissionais</li>
+      <li>Tecnologia e SaaS</li>
+    </ul>
   </div>
 </section>
+
+<section class="risk" id="modelo">
+  <div class="wrap">
+    <h2>Contrato de horas mensais, não projeto fechado</h2>
+    <p class="intro">Segurança não termina na entrega de um relatório. Prioridades mudam, o negócio muda, as ameaças mudam. O contrato acompanha.</p>
+    <div class="rows">
+      <div class="row"><h3>Contínuo</h3><p>Um volume de horas por mês, com prioridades revistas a cada ciclo. Sem renegociar escopo toda vez que surge algo novo.</p></div>
+      <div class="row"><h3>Junto com a sua TI</h3><p>Não substituo quem já cuida da infraestrutura, interna ou terceirizada. Oriento, executo junto e deixo o time mais forte.</p></div>
+      <div class="row"><h3>Guiado pelo apetite a risco</h3><p>Cada recomendação parte do que a empresa aceita perder e do que precisa proteger. <strong>Nada de controle caro onde o risco não justifica.</strong></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="como">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <div class="steps five">
+      <div class="step"><b>1</b><h3>Entender o negócio</h3><p>Objetivos, momento atual, clientes, obrigações e o que mais preocupa a liderança.</p></div>
+      <div class="step"><b>2</b><h3>Diagnóstico</h3><p>Maturidade atual em cada frente e os gaps que expõem a empresa.</p></div>
+      <div class="step"><b>3</b><h3>Plano priorizado</h3><p>O que corrigir primeiro, quanto custa e quanto esforço exige, de acordo com o apetite a risco.</p></div>
+      <div class="step"><b>4</b><h3>Execução com a TI</h3><p>Correções implantadas mês a mês, com acompanhamento e documentação.</p></div>
+      <div class="step"><b>5</b><h3>Medição</h3><p>Phishing simulado, pentest e outros testes ofensivos mostram o que melhorou de fato.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="serv" id="frentes">
+  <div class="wrap">
+    <h2>Frentes de trabalho</h2>
+    <p class="intro">Tudo dentro do mesmo contrato. A ordem e o peso de cada frente saem do diagnóstico.</p>
+    <div class="fronts">
+      <article><h3>Governança e LGPD</h3><p>Políticas, papéis, inventário de dados e adequação à LGPD, inclusive regras para uso de IA generativa.</p></article>
+      <article><h3>Vulnerabilidades e patches</h3><p>Varreduras periódicas, priorização pelo risco real e acompanhamento das correções com a TI.</p></article>
+      <article><h3>Proteção de endpoint e rede</h3><p>Avaliação, especificação e acompanhamento da implantação de EDR/XDR, NGFW, gestão de patches e outros controles.</p></article>
+      <article><h3>Identidade e acessos</h3><p>Segundo fator, contas privilegiadas, entrada e saída de pessoas sem acesso esquecido.</p></article>
+      <article><h3>Testes ofensivos</h3><p>Phishing simulado e pentest, com escopo definido e resultado convertido em plano de correção.</p></article>
+      <article><h3>Resposta a incidentes</h3><p>Plano para as primeiras 72 horas, contatos, backup testado e comunicação à ANPD quando exigida.</p></article>
+      <article><h3>Conscientização</h3><p>Treinamento curto e recorrente, focado nos golpes que de fato chegam à sua equipe.</p></article>
+      <article><h3>Fornecedores de segurança</h3><p>Contratação e acompanhamento de SOC, pentest e auditoria, cobrando entrega e não só relatório.</p></article>
+    </div>
+    <p class="neutral"><strong>Sem vínculo com fabricante.</strong> Quando o plano pede uma ferramenta, a recomendação sai do gap e do apetite a risco, nunca de comissão.</p>
+  </div>
+</section>
+
 <section class="diag" id="diagnostico">
   <div class="wrap">
     <div>
       <h2>Autodiagnóstico em dois minutos</h2>
-      <p class="intro">Dez perguntas que separam um escritório preparado de um escritório exposto. Responda pensando em como as coisas funcionam hoje, não em como deveriam funcionar. Nada é enviado: o resultado fica só na sua tela.</p>
+      <p class="intro">Dez perguntas que mostram o nível de maturidade da sua empresa. Responda pensando em como as coisas funcionam hoje, não em como deveriam funcionar. Nada é enviado: o resultado fica só na sua tela.</p>
       <div id="quiz"></div>
     </div>
     <aside class="panel" aria-live="polite">
       <div class="score"><span id="sc">0</span><small> de 10</small></div>
       <div class="bar"><i id="br"></i></div>
       <p class="verdict" id="vd">Responda às perguntas ao lado</p>
-      <p class="advice" id="ad">Cada “sim” é um controle que já funciona no seu escritório.</p>
+      <p class="advice" id="ad">Cada “sim” é um controle que já funciona na sua empresa.</p>
       <div class="ctas"><a class="btn" href="#contato">Discutir o resultado</a><button class="reset" id="rs" type="button">Limpar respostas</button></div>
     </aside>
   </div>
 </section>
-<section class="serv" id="servicos">
-  <div class="wrap">
-    <h2>O que a PrumoSec entrega</h2>
-    <p class="intro">Três formatos, do diagnóstico pontual ao acompanhamento contínuo. O escritório não precisa ter equipe de TI interna: eu traduzo o técnico para decisão de sócio e oriento quem executa.</p>
-    <div class="offers">
-      <article class="offer">
-        <h3>Diagnóstico de segurança</h3>
-        <p class="when">Para começar. Duas a quatro semanas.</p>
-        <ul>
-          <li>E-mail, Microsoft 365 ou Google Workspace, contas e acessos</li>
-          <li>Notebooks, celulares, backup e acesso remoto</li>
-          <li>Como documentos de clientes circulam e onde ficam</li>
-          <li>Aderência à LGPD no tratamento de dados de clientes</li>
-        </ul>
-        <p class="out">Resultado: relatório executivo para os sócios, com riscos priorizados e plano de 90 dias.</p>
-      </article>
-      <article class="offer main">
-        <h3>Segurança contínua</h3>
-        <p class="when">Para quem quer alguém responsável pelo tema. Mensal.</p>
-        <ul>
-          <li>Execução e acompanhamento do plano de correções</li>
-          <li>Gestão de vulnerabilidades e atualizações</li>
-          <li>Políticas, inclusive uso de IA generativa</li>
-          <li>Treinamento da equipe contra golpes e phishing</li>
-          <li>Apoio na resposta a incidentes</li>
-        </ul>
-        <p class="out">Resultado: um responsável por segurança da informação sem o custo de um cargo interno.</p>
-      </article>
-      <article class="offer">
-        <h3>Demandas pontuais</h3>
-        <p class="when">Quando surge uma necessidade específica.</p>
-        <ul>
-          <li>Resposta a questionários de segurança de clientes</li>
-          <li>Plano de resposta a incidentes alinhado à ANPD</li>
-          <li>Desligamento seguro de sócios e associados</li>
-          <li>Avaliação de fornecedores de software jurídico</li>
-        </ul>
-        <p class="out">Resultado: entrega fechada, com escopo e prazo definidos antes de começar.</p>
-      </article>
-    </div>
-  </div>
-</section>
-<section class="how" id="como">
-  <div class="wrap">
-    <h2>Como o trabalho acontece</h2>
-    <div class="steps">
-      <div class="step"><b>1</b><h3>Conversa inicial</h3><p>Uma hora com um sócio para entender a operação, os clientes e o que mais preocupa. Sem custo.</p></div>
-      <div class="step"><b>2</b><h3>Diagnóstico</h3><p>Levantamento técnico com acesso controlado e entrevistas curtas com quem usa os sistemas no dia a dia.</p></div>
-      <div class="step"><b>3</b><h3>Plano priorizado</h3><p>O que corrigir primeiro, quanto custa e quanto esforço exige, em linguagem de decisão.</p></div>
-      <div class="step"><b>4</b><h3>Execução e acompanhamento</h3><p>Correções implantadas, equipe treinada e revisão periódica dos controles.</p></div>
-    </div>
-  </div>
-</section>
+
 <section class="who" id="quem">
   <div class="wrap">
     <h2>Quem está por trás da PrumoSec</h2>
     <div>
-      <p>Sou Fábio, especialista em segurança da informação. Passei boa parte da carreira em gestoras de recursos e family offices no Rio, ambientes regulados onde sigilo não é opcional e a cobrança de clientes e auditores é constante.</p>
-      <p>Coordenei segurança da informação, liderei equipe, contratei e acompanhei SOC, testes de invasão e auditorias externas, e conduzi adequação à LGPD. Hoje levo essa experiência para escritórios que precisam do mesmo nível de cuidado, sem estrutura de grande empresa.</p>
+      <p>Sou Fábio, especialista em segurança da informação. Passei boa parte da carreira em gestoras de recursos e family offices no Rio, ambientes regulados onde sigilo não é opcional. Depois levei o mesmo cuidado para a indústria, num ambiente de cerca de 800 endpoints.</p>
+      <p>Coordenei segurança da informação, liderei equipe, contratei e acompanhei SOC, testes de invasão e auditorias externas, e conduzi adequação à LGPD. Hoje coloco essa experiência à disposição de empresas que precisam desse nível de cuidado sem montar uma estrutura interna.</p>
       <div class="facts">
         <div><b>15+ anos</b><span>em tecnologia da informação</span></div>
         <div><b>6+ anos</b><span>dedicados a cibersegurança</span></div>
@@ -174,10 +162,11 @@
     </div>
   </div>
 </section>
+
 <section class="contact" id="contato">
   <div class="wrap">
     <div>
-      <h2>Vamos conversar sobre o seu escritório</h2>
+      <h2>Vamos conversar sobre a sua empresa</h2>
       <p>Uma conversa de uma hora, sem custo, já mostra onde estão os maiores riscos e o que vale fazer primeiro.</p>
     </div>
     <div>
@@ -187,6 +176,6 @@
   </div>
 </section>
 <footer><div class="wrap">PrumoSec, consultoria em segurança da informação no Rio de Janeiro</div></footer>
-<script src="/app.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>
