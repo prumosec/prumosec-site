@@ -12,6 +12,7 @@
   "workers_dev": false,
   // Previews por branch/PR para revisar antes de ir ao ar.
   "preview_urls": true,
+  "previews": {},
   "routes": [
     { "pattern": "prumosec.com.br", "custom_domain": true }
   ]
