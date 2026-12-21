@@ -18,7 +18,7 @@ a{color:var(--blue)}
 .top .wrap{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;color:var(--ink);text-decoration:none}
 .nav{display:flex;gap:20px;margin-left:auto;overflow-x:auto;font-size:15px}
-.nav a{color:var(--ink);text-decoration:none;white-space:nowrap;padding:10px 0}
+.nav a{flex:none;color:var(--ink);text-decoration:none;white-space:nowrap;padding:10px 0}
 .nav a:hover{color:var(--red)}
 @media(max-width:700px){.nav{margin-left:0;width:100%;padding-bottom:6px}}
 .hero{padding:clamp(36px,6vw,72px) 0 clamp(40px,6vw,80px)}
@@ -107,3 +107,26 @@ footer{padding:24px 0;font-size:14px;color:var(--mute)}
 .fig{margin:0}
 .fig .ref{font-size:13px;fill:var(--mute)}
 .fig .stamp{fill:var(--red);font-size:26px;font-weight:700;letter-spacing:2px}
+.fig .stairs rect{fill:var(--tint);stroke:var(--blue);stroke-width:2}
+.fig .stairs rect.goal{fill:color-mix(in srgb,var(--blue) 14%,var(--bg))}
+.fig .lvl .n{font-size:26px;font-weight:700;fill:var(--blue)}
+.fig .lvl .nm{font-size:17px;font-weight:600;fill:var(--ink)}
+.fig .mark .today{fill:var(--red)}
+.fig .mark .tag{font-size:16px;font-weight:600;fill:var(--ink)}
+.fig .mark .arc{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:6 5}
+.fig .mark .plumb{stroke:var(--ink);stroke-width:2}
+.fig .mark .bob{fill:var(--red)}
+.fig .base{stroke:var(--ink);stroke-width:2}
+.who-for{background:var(--tint);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(40px,6vw,72px) 0}
+.who-for .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.who-for h2{margin-bottom:12px}
+.who-for .intro{color:var(--mute);max-width:36em}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{background:var(--bg);border:1px solid var(--line);padding:8px 14px;font-size:16px}
+@media(max-width:900px){.who-for .wrap{grid-template-columns:minmax(0,1fr)}}
+.steps.five{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.fronts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px;border-top:3px solid var(--ink)}
+.fronts article{padding:20px 0;border-bottom:1px solid var(--line)}
+.fronts h3{font-size:20px;margin-bottom:6px}
+.fronts p{color:var(--mute);font-size:16px}
+.neutral{margin-top:32px;padding:20px 24px;background:var(--bg);border-left:6px solid var(--red);max-width:48em}
