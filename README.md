@@ -35,3 +35,7 @@ npx wrangler@latest dev
 - Renovar `Expires` do `security.txt` antes de vencer (o CI avisa com 30 dias).
 - Aceitar os PRs do Dependabot depois do CI verde.
 - Depois de alterar a CSP, testar em https://securityheaders.com e https://observatory.mozilla.org.
+
+## Deploy
+
+Cada merge na `main` publica o site automaticamente via Cloudflare Workers Builds. Pull requests geram uma URL de preview.
