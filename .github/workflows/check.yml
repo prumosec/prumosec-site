@@ -1,0 +1,41 @@
+name: Verificação do site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Nenhum recurso externo (CSP exige tudo local)
+        run: |
+          if grep -RInE '(src|href)="https?://' public --include='*.html' | grep -vE 'href="https://(www\.in\.gov\.br|www\.tecmundo\.com\.br)'; then
+            echo "Recurso externo encontrado. Hospede localmente ou ajuste a CSP em public/_headers."; exit 1
+          fi
+
+      - name: Nada de script ou estilo inline (CSP)
+        run: |
+          if grep -RInE '<script>|<style>| style="| on[a-z]+="' public --include='*.html'; then
+            echo "Inline bloqueado pela CSP. Mova para app.js ou styles.css."; exit 1
+          fi
+
+      - name: Nenhum segredo commitado
+        run: |
+          if grep -RInE '(api[_-]?key|secret|token|password)\s*[:=]' --exclude-dir=.git --exclude-dir=.github . ; then
+            echo "Possível segredo no repositório."; exit 1
+          fi
+
+      - name: security.txt dentro da validade
+        run: |
+          exp=$(grep -i '^Expires:' public/.well-known/security.txt | cut -d' ' -f2)
+          [ "$(date -u -d "$exp" +%s)" -gt "$(date -u -d '+30 days' +%s)" ] || { echo "Renove o Expires do security.txt"; exit 1; }
